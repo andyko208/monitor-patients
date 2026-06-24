@@ -1,0 +1,31 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "monitor-patients",
+  "main": "src/cloudflare/d1Worker.ts",
+  "compatibility_date": "2026-06-21",
+  "workers_dev": true,
+  "vars": {
+    "GEMINI_MODEL": "gemini-2.5-flash",
+    "GEMINI_LIVE_MODEL": "gemini-3.1-flash-live-preview",
+    "GEMINI_ENABLE_LIVE_API": "true",
+    "GEMINI_EPHEMERAL_TOKEN_TTL_SECONDS": "900",
+    "BIZCRUSH_BASE_URL": "https://extapi.bizcrush.ai/v1",
+    "BIZCRUSH_TIMEOUT_MS": "30000"
+  },
+  "assets": {
+    "directory": "./dist/public",
+    "binding": "ASSETS",
+    "not_found_handling": "none"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "monitor-patients-db",
+      "database_id": "replace-with-cloudflare-d1-database-id",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}
